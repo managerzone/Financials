@@ -1,0 +1,838 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0d0f14;--bg2:#131720;--bg3:#1c2230;--card:#16202e;
+  --border:rgba(80,160,120,0.15);--border2:rgba(80,160,120,0.28);
+  --text:#e6ede8;--muted:#7a9080;
+  --accent:#2ecf8a;--accent2:#1a9c6a;
+  --blue:#4f8ef7;--red:#f05a6e;--gold:#f0c040;--purple:#a78bfa;--teal:#38bdf8;
+  --font:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid var(--border);background:rgba(13,15,20,0.97);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
+.logo{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;}
+.logo-icon{width:30px;height:30px;background:linear-gradient(135deg,#2ecf8a,#1a9c6a);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.logo-sub{font-size:10px;color:var(--muted);font-weight:400;margin-left:2px;}
+.nav-tabs{display:flex;gap:3px;background:var(--bg3);padding:3px;border-radius:9px;}
+.nav-tab{padding:5px 12px;border-radius:7px;border:none;background:transparent;color:var(--muted);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.nav-tab.active{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,0.5);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+.live-text{font-size:11px;color:var(--muted);}
+.btn-r{padding:5px 11px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--font);font-size:11px;cursor:pointer;transition:all 0.15s;}
+.btn-r:hover{border-color:var(--accent);color:var(--accent);}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+
+.main{padding:16px 20px;max-width:1400px;margin:0 auto;}
+.page{display:none;}.page.active{display:block;}
+
+/* METRICS */
+.metrics-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px;}
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px;}
+.mlabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}
+.mval{font-size:19px;font-weight:700;font-family:var(--mono);line-height:1;margin-bottom:3px;}
+.msub{font-size:11px;color:var(--muted);}
+.pos{color:var(--accent)!important;}.neg{color:var(--red)!important;}.neu{color:var(--gold)!important;}
+
+/* GRIDS */
+.grid-main{display:grid;grid-template-columns:1.8fr 1fr;gap:12px;margin-bottom:12px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.grid-3{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:12px;}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;}
+.ptitle{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;text-transform:uppercase;}
+.bg{background:rgba(46,207,138,0.15);color:var(--accent);}
+.br{background:rgba(240,90,110,0.15);color:var(--red);}
+.bo{background:rgba(240,192,64,0.15);color:var(--gold);}
+.bb{background:rgba(79,142,247,0.15);color:var(--blue);}
+
+/* BET TABLE */
+.bet-table{width:100%;border-collapse:collapse;font-size:12px;}
+.bet-table th{text-align:left;font-size:10px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:0.07em;padding:0 8px 8px;border-bottom:1px solid var(--border);}
+.bet-table td{padding:8px;border-bottom:1px solid rgba(80,160,120,0.06);vertical-align:middle;}
+.bet-table tr:last-child td{border-bottom:none;}
+.bet-table tr:hover td{background:rgba(46,207,138,0.03);}
+.tkr{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--accent);}
+.tr{text-align:right;}.pm{font-family:var(--mono);font-size:12px;}
+.sctr{font-size:10px;padding:2px 6px;border-radius:4px;white-space:nowrap;}
+
+/* WEIGHT BAR */
+.wbar-bg{width:60px;height:4px;background:rgba(255,255,255,0.07);border-radius:2px;margin-top:4px;}
+.wbar-fill{height:4px;border-radius:2px;background:var(--accent);}
+
+/* SIGNALS */
+.sig-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.sig-item:last-child{border-bottom:none;}
+.sig-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.sig-body{flex:1;min-width:0;}
+.sig-tkr{font-family:var(--mono);font-weight:700;font-size:11px;color:var(--accent);}
+.sig-text{font-size:12px;line-height:1.4;margin:2px 0 2px;}
+.sig-meta{font-size:10px;color:var(--muted);}
+.stars{display:flex;gap:2px;}
+.star{width:7px;height:7px;border-radius:1px;}
+
+/* DCA */
+.dca-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.dca-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px;}
+.slider-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.slider-lbl{font-size:11px;color:var(--muted);width:120px;flex-shrink:0;}
+.slider-v{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);min-width:55px;text-align:right;}
+input[type=range]{flex:1;-webkit-appearance:none;height:3px;border-radius:2px;background:var(--bg3);outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--accent);cursor:pointer;}
+
+/* TRADE */
+.trade-card{background:var(--bg3);border-radius:10px;padding:11px;margin-bottom:8px;border-left:3px solid transparent;}
+.trade-card.buy{border-left-color:var(--accent);}
+.trade-card.sell{border-left-color:var(--red);}
+.trade-card.watch{border-left-color:var(--gold);}
+.ttype{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:2px 6px;border-radius:4px;}
+.ttype.buy{background:rgba(46,207,138,0.15);color:var(--accent);}
+.ttype.sell{background:rgba(240,90,110,0.15);color:var(--red);}
+.ttype.watch{background:rgba(240,192,64,0.15);color:var(--gold);}
+
+/* SECTOR */
+.sec-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.sec-name{font-size:11px;width:100px;flex-shrink:0;}
+.sec-bar-bg{flex:1;height:16px;background:var(--bg3);border-radius:4px;overflow:hidden;}
+.sec-bar{height:16px;border-radius:4px;display:flex;align-items:center;padding-left:6px;font-size:10px;font-family:var(--mono);color:rgba(255,255,255,0.85);font-weight:600;transition:width 0.8s;}
+
+/* IND */
+.ind-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.ind-name{font-size:11px;color:var(--muted);width:80px;flex-shrink:0;}
+.ind-bg{flex:1;height:5px;background:var(--bg3);border-radius:3px;}
+.ind-fill{height:5px;border-radius:3px;}
+.ind-val{font-family:var(--mono);font-size:11px;font-weight:600;width:42px;text-align:right;}
+
+/* ALLOC */
+.al-row{display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:5px;}
+.al-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+.al-name{flex:1;color:var(--muted);}
+.al-pct{font-family:var(--mono);font-weight:600;}
+
+.scrollable{max-height:320px;overflow-y:auto;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+/* DIVIDEND */
+.div-card{background:var(--bg3);border-radius:10px;padding:12px;margin-bottom:8px;}
+.div-yield{font-size:20px;font-weight:700;font-family:var(--mono);color:var(--accent);}
+
+/* CALENDAR */
+.return-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;}
+.return-cell{border-radius:6px;padding:7px;text-align:center;}
+.return-month{font-size:10px;margin-bottom:2px;}
+.return-val{font-size:11px;font-family:var(--mono);font-weight:700;}
+
+.btn-sm{padding:4px 11px;border-radius:6px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:var(--font);font-size:11px;cursor:pointer;transition:all 0.15s;}
+.btn-sm:hover{border-color:var(--accent);color:var(--accent);}
+.btn-sm.ap{background:var(--accent);border-color:var(--accent);color:#000;font-weight:600;}
+</style>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="logo">
+    <div class="logo-icon">▲</div>
+    <div>AlphaEdge <strong>BVB</strong> <span class="logo-sub">Indice BET — 20 Companii</span></div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="go('dashboard')">Dashboard</button>
+    <button class="nav-tab" onclick="go('bet')">BET Index</button>
+    <button class="nav-tab" onclick="go('signals')">Semnale</button>
+    <button class="nav-tab" onclick="go('dividende')">Dividende</button>
+    <button class="nav-tab" onclick="go('dca')">DCA</button>
+    <button class="nav-tab" onclick="go('risk')">Risc</button>
+  </div>
+  <div class="nav-right">
+    <div class="live-dot"></div>
+    <span class="live-text" id="liveT">BVB 10:00–17:55 EET</span>
+    <button class="btn-r" onclick="refreshAll()">↻ Refresh</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="metrics-row" id="dashMetrics"></div>
+  <div class="grid-main">
+    <div class="panel">
+      <div class="ptitle">Evoluție BET Index — 2024/2025
+        <div style="display:flex;gap:4px;">
+          <button class="btn-sm" id="pb1" onclick="loadBETChart(30,'pb1')">1L</button>
+          <button class="btn-sm ap" id="pb6" onclick="loadBETChart(180,'pb6')">6L</button>
+          <button class="btn-sm" id="pb12" onclick="loadBETChart(365,'pb12')">1An</button>
+        </div>
+      </div>
+      <div style="position:relative;height:200px;"><canvas id="betChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Alocare Sectoare BET</div>
+      <div style="position:relative;height:155px;"><canvas id="sectorDonut"></canvas></div>
+      <div id="sectorLegend" style="margin-top:8px;"></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="ptitle">Top Poziții Portofoliu BET <span class="badge bb" id="posC">20 titluri</span></div>
+      <div class="scrollable"><table class="bet-table"><thead><tr><th>Ticker</th><th>Companie</th><th class="tr">Preț (RON)</th><th class="tr">Zi %</th><th class="tr">Pondere</th></tr></thead><tbody id="topHoldings"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Semnale BET Live <span class="badge bg">Active</span></div>
+      <div id="dashSig"></div>
+      <button class="btn-sm" style="width:100%;margin-top:10px;text-align:center;" onclick="go('signals')">Toate semnalele →</button>
+    </div>
+  </div>
+</div>
+
+<!-- BET INDEX -->
+<div class="page" id="page-bet">
+  <div class="panel" style="margin-bottom:12px;">
+    <div class="ptitle">Toate Companiile din Indicele BET — Piața Principală BVB</div>
+    <table class="bet-table" id="fullBETTable">
+      <thead><tr>
+        <th>#</th><th>Ticker</th><th>Companie</th><th>Sector</th>
+        <th class="tr">Preț (RON)</th><th class="tr">Zi %</th>
+        <th class="tr">Div. Yield</th><th class="tr">P/E</th>
+        <th class="tr">Cap. (mld RON)</th><th class="tr">Pondere BET</th>
+      </tr></thead>
+      <tbody id="fullBETBody"></tbody>
+    </table>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="ptitle">Distribuție Sectoare BET</div>
+      <div id="sectorBreakdown"></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Comparație Randamente YTD</div>
+      <div style="position:relative;height:220px;"><canvas id="ytdChart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNALS -->
+<div class="page" id="page-signals">
+  <div class="panel" style="margin-bottom:12px;">
+    <div class="ptitle">Semnale Multi-Factor — BET 20 Companii</div>
+    <div id="allSignals"></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="ptitle">Indicatori Tehnici — <span id="indTkr" style="color:var(--accent);font-family:var(--mono);">TLV</span></div>
+      <div style="margin-bottom:10px;">
+        <select id="indSel" onchange="updInd()" style="background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:12px;padding:5px 10px;border-radius:7px;outline:none;"></select>
+      </div>
+      <div id="indPanel"></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Sentimentul Pieței Românești</div>
+      <div style="text-align:center;padding:10px 0;">
+        <canvas id="gaugeC" width="190" height="105"></canvas>
+        <div id="fgV" style="font-size:20px;font-weight:700;font-family:var(--mono);margin:6px 0 2px;"></div>
+        <div style="font-size:11px;color:var(--muted);">Indice Sentiment BVB</div>
+      </div>
+      <div id="sentDet"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDENDE -->
+<div class="page" id="page-dividende">
+  <div class="metrics-row" id="divMetrics"></div>
+  <div class="grid-3">
+    <div class="panel">
+      <div class="ptitle">Calendarul Dividendelor 2025 — BET</div>
+      <div class="scrollable" id="divCalendar"></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Top Yield-uri</div>
+      <div id="topYields"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">Strategia Dividendelor — Calculator Venit Pasiv</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:14px;">
+      <div><div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Suma Investită (RON)</div><div class="slider-row"><input type="range" id="divInv" min="5000" max="500000" step="5000" value="50000" oninput="updDiv()"><div class="slider-v" id="divInvV">50.000</div></div></div>
+      <div><div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Yield Mediu (%)</div><div class="slider-row"><input type="range" id="divYld" min="2" max="15" step="0.5" value="7" oninput="updDiv()"><div class="slider-v" id="divYldV">7%</div></div></div>
+      <div><div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Ani de reinvestire</div><div class="slider-row"><input type="range" id="divYrs" min="1" max="25" value="10" oninput="updDiv()"><div class="slider-v" id="divYrsV">10 ani</div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;" id="divResults"></div>
+    <div style="position:relative;height:160px;"><canvas id="divChart"></canvas></div>
+  </div>
+</div>
+
+<!-- DCA -->
+<div class="page" id="page-dca">
+  <div class="panel" style="margin-bottom:12px;">
+    <div class="ptitle">Simulator DCA — Investiție Regulată în BET</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:14px;">
+      <div><div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Investiție lunară (RON)</div><div class="slider-row"><input type="range" id="dcaA" min="100" max="10000" step="100" value="1000" oninput="updDCA()"><div class="slider-v" id="dcaAV">1.000</div></div></div>
+      <div><div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Durată (ani)</div><div class="slider-row"><input type="range" id="dcaY" min="1" max="30" value="10" oninput="updDCA()"><div class="slider-v" id="dcaYV">10</div></div></div>
+      <div><div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Randament anual BET (%)</div><div class="slider-row"><input type="range" id="dcaR" min="5" max="35" step="0.5" value="18" oninput="updDCA()"><div class="slider-v" id="dcaRV">18%</div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;">
+      <div class="mcard"><div class="mlabel">Total Investit</div><div class="mval" id="dca1" style="font-size:16px;">-</div></div>
+      <div class="mcard"><div class="mlabel">Valoare Finală</div><div class="mval pos" id="dca2" style="font-size:16px;">-</div></div>
+      <div class="mcard"><div class="mlabel">Profit Net</div><div class="mval pos" id="dca3" style="font-size:16px;">-</div></div>
+      <div class="mcard"><div class="mlabel">Multiplicator</div><div class="mval" style="color:var(--purple);font-size:16px;" id="dca4">-</div></div>
+    </div>
+    <div style="position:relative;height:180px;"><canvas id="dcaChart"></canvas></div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">Plan DCA Activ — Companii BET Selectate</div>
+    <div class="dca-grid" id="dcaGrid"></div>
+    <div style="background:var(--bg3);border-radius:10px;padding:14px;margin-top:4px;">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">NEXT EXECUTION — 15 APR 2025 · Bursa închisă în weekend</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:20px;font-weight:700;font-family:var(--mono);">3.500 RON <span style="font-size:12px;color:var(--muted);font-weight:400;">total lunar</span></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">8 companii BET programate</div></div>
+        <button class="btn-sm" style="background:var(--accent);border-color:var(--accent);color:#000;font-weight:600;padding:8px 16px;">Execută Acum</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RISK -->
+<div class="page" id="page-risk">
+  <div class="metrics-row" id="riskM"></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="ptitle">Expunere Sectoare — Portofoliu BET</div>
+      <div id="riskSectors"></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Randamente Lunare BET — 12 Luni</div>
+      <div class="return-grid" id="returnGrid"></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="ptitle">Monte Carlo — 1000 Scenarii Portofoliu BET</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
+        <div><div style="font-size:10px;color:var(--muted);margin-bottom:3px;">Orizont (luni)</div><input type="range" id="mcH" min="6" max="60" step="6" value="24" oninput="updMC()"><div style="font-family:var(--mono);font-size:11px;color:var(--accent);" id="mcHV">24L</div></div>
+        <div><div style="font-size:10px;color:var(--muted);margin-bottom:3px;">Volatilitate (%)</div><input type="range" id="mcV" min="8" max="40" value="18" oninput="updMC()"><div style="font-family:var(--mono);font-size:11px;color:var(--accent);" id="mcVV">18%</div></div>
+        <div><div style="font-size:10px;color:var(--muted);margin-bottom:3px;">Return anual (%)</div><input type="range" id="mcR" min="5" max="35" value="18" oninput="updMC()"><div style="font-family:var(--mono);font-size:11px;color:var(--accent);" id="mcRV">18%</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;" id="mcRes"></div>
+      <div style="position:relative;height:140px;"><canvas id="mcChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Rebalansare Recomandată</div>
+      <div id="rebalPanel"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- main -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ===== BET 20 COMPANII =====
+const BET = [
+  {tk:'TLV', name:'Banca Transilvania',       sector:'Bănci',      weight:19.8, price:28.40,  chg:+1.20, pe:9.2,  divYield:3.9,  cap:23.1, ytd:+8.4,  rsi:58},
+  {tk:'H2O', name:'Hidroelectrica',            sector:'Energie',    weight:18.2, price:126.50, chg:-0.60, pe:12.4, divYield:11.5, cap:21.2, ytd:+3.2,  rsi:52},
+  {tk:'SNP', name:'OMV Petrom',                sector:'Energie',    weight:15.1, price:0.695,  chg:+0.80, pe:7.8,  divYield:8.2,  cap:17.6, ytd:+12.1, rsi:61},
+  {tk:'SNG', name:'Romgaz',                    sector:'Energie',    weight:11.4, price:51.20,  chg:+2.10, pe:8.9,  divYield:9.8,  cap:13.3, ytd:+28.4, rsi:67},
+  {tk:'BRD', name:'BRD Groupe Société Générale',sector:'Bănci',     weight:7.8,  price:17.60,  chg:-0.40, pe:8.1,  divYield:7.2,  cap:9.1,  ytd:+5.8,  rsi:55},
+  {tk:'SNN', name:'Nuclearelectrica',           sector:'Energie',   weight:5.9,  price:50.80,  chg:+1.50, pe:11.2, divYield:6.4,  cap:6.9,  ytd:+15.3, rsi:63},
+  {tk:'FP',  name:'Fondul Proprietatea',        sector:'Investiții',weight:4.2,  price:1.840,  chg:+0.20, pe:14.5, divYield:4.1,  cap:4.9,  ytd:+4.2,  rsi:50},
+  {tk:'TGN', name:'Transgaz',                   sector:'Utilități', weight:3.8,  price:370.00, chg:+3.40, pe:9.6,  divYield:12.1, cap:4.4,  ytd:+205.9,rsi:78},
+  {tk:'M',   name:'MedLife',                    sector:'Sănătate',  weight:2.9,  price:19.80,  chg:-1.20, pe:22.4, divYield:0.8,  cap:3.4,  ytd:+18.7, rsi:54},
+  {tk:'ONE', name:'One United Properties',      sector:'Imobiliare',weight:2.6,  price:1.020,  chg:-0.50, pe:8.7,  divYield:2.1,  cap:3.0,  ytd:-2.4,  rsi:44},
+  {tk:'DIGI',name:'Digi Communications',        sector:'Telecom',   weight:2.4,  price:141.00, chg:+0.30, pe:18.6, divYield:0.0,  cap:2.8,  ytd:+22.1, rsi:62},
+  {tk:'EL',  name:'Electrica',                  sector:'Utilități', weight:2.2,  price:11.20,  chg:-0.80, pe:13.1, divYield:5.6,  cap:2.6,  ytd:+7.3,  rsi:49},
+  {tk:'TTS', name:'Transport Trade Services',   sector:'Transport', weight:1.8,  price:14.60,  chg:+2.30, pe:11.4, divYield:4.8,  cap:2.1,  ytd:+31.2, rsi:70},
+  {tk:'TEL', name:'Transelectrica',             sector:'Utilități', weight:1.6,  price:94.70,  chg:+0.90, pe:10.8, divYield:7.9,  cap:1.9,  ytd:+42.8, rsi:72},
+  {tk:'TRP', name:'TeraPlast',                  sector:'Industrie', weight:1.4,  price:1.180,  chg:-1.40, pe:14.2, divYield:1.2,  cap:1.6,  ytd:-11.0, rsi:38},
+  {tk:'BVB', name:'Bursa de Valori București',  sector:'Financiar', weight:1.2,  price:88.20,  chg:+0.60, pe:16.8, divYield:5.3,  cap:1.4,  ytd:+19.4, rsi:58},
+  {tk:'AQ',  name:'Aquila',                     sector:'Distribuție',weight:1.1, price:1.240,  chg:-0.20, pe:15.6, divYield:3.2,  cap:1.3,  ytd:+8.9,  rsi:53},
+  {tk:'WINE',name:'Purcari Wineries',           sector:'Alimentar', weight:0.9,  price:18.90,  chg:+1.10, pe:12.3, divYield:4.6,  cap:1.0,  ytd:+5.6,  rsi:56},
+  {tk:'SFG', name:'Sphera Franchise Group',     sector:'HoReCa',    weight:0.8,  price:21.40,  chg:-0.30, pe:17.4, divYield:6.1,  cap:0.9,  ytd:+2.1,  rsi:51},
+  {tk:'COTE',name:'Conpet',                     sector:'Transport', weight:0.7,  price:82.60,  chg:+0.40, pe:8.4,  divYield:8.7,  cap:0.8,  ytd:+3.4,  rsi:55},
+];
+
+const SECTOR_COLORS = {
+  'Energie':'#f0a940','Bănci':'#4f8ef7','Utilități':'#38bdf8',
+  'Investiții':'#a78bfa','Sănătate':'#f05a6e','Imobiliare':'#2ecf8a',
+  'Telecom':'#c084fc','Transport':'#fb923c','Industrie':'#6b7280',
+  'Financiar':'#e879f9','Distribuție':'#34d399','Alimentar':'#fbbf24','HoReCa':'#f87171',
+};
+
+const DIV_CALENDAR = [
+  {tk:'H2O',  name:'Hidroelectrica', divRON:14.26, yield:11.5, exDate:'15 Apr 25', payDate:'30 Apr 25'},
+  {tk:'SNG',  name:'Romgaz',         divRON:4.92,  yield:9.8,  exDate:'22 Apr 25', payDate:'15 Mai 25'},
+  {tk:'TGN',  name:'Transgaz',       divRON:44.20, yield:12.1, exDate:'24 Apr 25', payDate:'20 Mai 25'},
+  {tk:'SNP',  name:'OMV Petrom',     divRON:0.057, yield:8.2,  exDate:'6 Mai 25',  payDate:'28 Mai 25'},
+  {tk:'TEL',  name:'Transelectrica', divRON:7.48,  yield:7.9,  exDate:'8 Mai 25',  payDate:'29 Mai 25'},
+  {tk:'BRD',  name:'BRD',            divRON:1.27,  yield:7.2,  exDate:'12 Mai 25', payDate:'2 Iun 25'},
+  {tk:'COTE', name:'Conpet',         divRON:7.19,  yield:8.7,  exDate:'19 Mai 25', payDate:'9 Iun 25'},
+  {tk:'EL',   name:'Electrica',      divRON:0.63,  yield:5.6,  exDate:'26 Mai 25', payDate:'16 Iun 25'},
+  {tk:'TLV',  name:'Banca Transilvania',divRON:1.10,yield:3.9, exDate:'2 Iun 25',  payDate:'23 Iun 25'},
+  {tk:'BVB',  name:'Bursa BVB',      divRON:4.67,  yield:5.3,  exDate:'9 Iun 25',  payDate:'30 Iun 25'},
+];
+
+const MONTHLY_RETURNS = [
+  {m:'Apr 24',r:+3.8},{m:'Mai 24',r:-1.2},{m:'Iun 24',r:+7.4},{m:'Iul 24',r:+4.1},
+  {m:'Aug 24',r:+2.6},{m:'Sep 24',r:-0.8},{m:'Oct 24',r:+5.2},{m:'Nov 24',r:+6.9},
+  {m:'Dec 24',r:+2.4},{m:'Ian 25',r:+3.1},{m:'Feb 25',r:+5.8},{m:'Mar 25',r:+2.9},
+];
+
+// ===== CHARTS =====
+let betChartObj, donutObj, ytdChartObj, divChartObj, dcaChartObj, mcChartObj;
+
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const tabs=document.querySelectorAll('.nav-tab');
+  const pages=['dashboard','bet','signals','dividende','dca','risk'];
+  tabs[pages.indexOf(page)]?.classList.add('active');
+}
+
+function refreshAll(){
+  buildAll();
+}
+
+function buildAll(){
+  buildDashMetrics();
+  buildTopHoldings();
+  buildDashSignals();
+  buildSectorDonut();
+  loadBETChart(180,'pb6');
+  buildFullBET();
+  buildYTDChart();
+  buildSectorBreakdown();
+  buildAllSignals();
+  updInd();
+  drawGauge(72);
+  buildDivCalendar();
+  buildTopYields();
+  buildDivMetrics();
+  updDiv();
+  buildDCAGrid();
+  updDCA();
+  buildRiskMetrics();
+  buildRiskSectors();
+  buildReturnGrid();
+  updMC();
+  buildRebalance();
+  // populate ind select
+  const sel=document.getElementById('indSel');sel.innerHTML='';
+  BET.slice(0,10).forEach(b=>{const o=document.createElement('option');o.value=b.tk;o.textContent=b.tk+' — '+b.name;sel.appendChild(o);});
+}
+
+function buildDashMetrics(){
+  const totalCap = BET.reduce((s,b)=>s+b.cap,0);
+  const avgYield = BET.reduce((s,b)=>s+b.divYield*b.weight,0)/100;
+  const betVal = 21840;
+  document.getElementById('dashMetrics').innerHTML=`
+    <div class="mcard"><div class="mlabel">Indice BET</div><div class="mval" style="color:var(--text)">21.840</div><div class="msub pos">▲ +38% YTD</div></div>
+    <div class="mcard"><div class="mlabel">Cap. Totală BET</div><div class="mval" style="font-size:15px;">123 mld RON</div><div class="msub">~24.6 mld EUR</div></div>
+    <div class="mcard"><div class="mlabel">Yield Mediu BET</div><div class="mval pos">7.2%</div><div class="msub">Cel mai bun din UE</div></div>
+    <div class="mcard"><div class="mlabel">P/E Mediu BET</div><div class="mval neu">11.4x</div><div class="msub">Subevaluat vs Europa</div></div>
+    <div class="mcard"><div class="mlabel">Companii BET</div><div class="mval" style="color:var(--teal);">20</div><div class="msub">FTSE Emerging Mkt</div></div>
+  `;
+}
+
+function buildTopHoldings(){
+  const tb=document.getElementById('topHoldings');tb.innerHTML='';
+  BET.forEach(b=>{
+    const sc=SECTOR_COLORS[b.sector]||'#888';
+    tb.innerHTML+=`<tr>
+      <td><div class="tkr">${b.tk}</div></td>
+      <td style="font-size:11px;color:var(--muted);max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.name}</td>
+      <td class="tr pm">${b.price < 10 ? b.price.toFixed(3) : b.price.toFixed(2)}</td>
+      <td class="tr pm ${b.chg>=0?'pos':'neg'}">${b.chg>=0?'+':''}${b.chg.toFixed(2)}%</td>
+      <td class="tr">
+        <div style="font-family:var(--mono);font-size:11px;">${b.weight}%</div>
+        <div class="wbar-bg" style="margin-left:auto;"><div class="wbar-fill" style="width:${(b.weight/20)*100}%;"></div></div>
+      </td>
+    </tr>`;
+  });
+  document.getElementById('posC').textContent='20 titluri';
+}
+
+function buildDashSignals(){
+  const sigs=generateBETSignals().slice(0,4);
+  const c=document.getElementById('dashSig');c.innerHTML='';
+  sigs.forEach(s=>c.innerHTML+=sigHTML(s));
+}
+function buildAllSignals(){
+  const sigs=generateBETSignals();
+  const c=document.getElementById('allSignals');c.innerHTML='';
+  sigs.forEach(s=>c.innerHTML+=sigHTML(s));
+}
+
+function sigHTML(s){
+  const col=s.sig==='BUY'?'var(--accent)':s.sig==='SELL'?'var(--red)':'var(--gold)';
+  const bc=s.sig==='BUY'?'bg':s.sig==='SELL'?'br':'bo';
+  const stars=Array.from({length:5},(_,i)=>`<div class="star" style="background:${i<s.str?col:'rgba(255,255,255,0.1)'}"></div>`).join('');
+  return `<div class="sig-item"><div class="sig-dot" style="background:${col}"></div>
+    <div class="sig-body"><div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;flex-wrap:wrap;">
+      <span class="sig-tkr">${s.tk}</span><span class="badge ${bc}">${s.sig}</span>
+      <span style="font-size:10px;color:var(--muted);">${s.type}</span></div>
+      <div class="sig-text">${s.text}</div>
+      <div class="sig-meta">RSI: ${s.rsi} | Trend: ${s.trend} | Yield div: ${s.yield}%</div>
+    </div>
+    <div style="flex-direction:column;align-items:flex-end;gap:3px;display:flex;flex-shrink:0;">
+      <div class="stars">${stars}</div>
+      <div style="font-size:9px;color:var(--muted);">${s.str}/5</div>
+    </div></div>`;
+}
+
+function generateBETSignals(){
+  return BET.map(b=>{
+    let sig,str,text,type;
+    if(b.rsi>68){sig='SELL';str=4;text=`RSI supracumpărat (${b.rsi}). Momentum extrem — consolidare probabilă. Dividend capturat, posibil profit-taking.`;type='Tehnic RSI';}
+    else if(b.rsi<42){sig='BUY';str=4;text=`RSI supravândut (${b.rsi}). Cumpărare pe scădere — evaluare atractivă. Yield dividende ridicat față de risc.`;type='Valoare'}
+    else if(b.ytd>20&&b.chg>0){sig='BUY';str=3;text=`Momentum puternic YTD +${b.ytd}%. Trend ascendent confirmat. Poziție de crescut gradual.`;type='Momentum';}
+    else if(b.divYield>8){sig='BUY';str=4;text=`Yield dividend excepțional: ${b.divYield}%. P/E ${b.pe}x subevaluat față de piata EU. Ideal pentru income investing.`;type='Dividend';}
+    else if(b.chg<-0.8){sig='HOLD';str=2;text=`Presiune de vânzare azi (${b.chg}%). Verificați dacă e mișcare tehnică sau știre fundamentală negativă.`;type='Atenție';}
+    else{sig='HOLD';str=2;text=`Trend lateral. Yield ${b.divYield}% asigură randamentul pe termen scurt. Așteptăm catalizator.`;type='Neutru';}
+    return{tk:b.tk,sig,str,text,type,rsi:b.rsi,trend:b.chg>=0?'UP':'DOWN',yield:b.divYield};
+  });
+}
+
+function buildSectorDonut(){
+  const sectorMap={};
+  BET.forEach(b=>{sectorMap[b.sector]=(sectorMap[b.sector]||0)+b.weight;});
+  const entries=Object.entries(sectorMap).sort((a,b)=>b[1]-a[1]);
+  if(donutObj) donutObj.destroy();
+  donutObj=new Chart(document.getElementById('sectorDonut'),{
+    type:'doughnut',
+    data:{labels:entries.map(e=>e[0]),datasets:[{data:entries.map(e=>parseFloat(e[1].toFixed(1))),backgroundColor:entries.map(e=>SECTOR_COLORS[e[0]]||'#888'),borderColor:'#16202e',borderWidth:2,hoverOffset:5}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{backgroundColor:'#16202e',borderColor:'rgba(80,160,120,0.3)',borderWidth:1,bodyColor:'#e6ede8',callbacks:{label:c=>` ${c.label}: ${c.raw}%`}}}}
+  });
+  const leg=document.getElementById('sectorLegend');leg.innerHTML='';
+  entries.slice(0,6).forEach(e=>{leg.innerHTML+=`<div class="al-row"><div class="al-dot" style="background:${SECTOR_COLORS[e[0]]||'#888'}"></div><div class="al-name">${e[0]}</div><div class="al-pct">${e[1].toFixed(1)}%</div></div>`;});
+}
+
+function loadBETChart(days, btnId){
+  document.querySelectorAll('#pb1,#pb6,#pb12').forEach(b=>b.classList.remove('ap'));
+  document.getElementById(btnId).classList.add('ap');
+  const labels=[],data=[],bench=[];
+  let v=days===30?18800:days===180?15200:13400;
+  let sp=v*0.72;
+  const now=new Date();
+  for(let i=days;i>=0;i--){
+    const d=new Date(now);d.setDate(d.getDate()-i);
+    if(d.getDay()===0||d.getDay()===6) continue;
+    labels.push(d.toLocaleDateString('ro-RO',{month:'short',day:'numeric'}));
+    v*=(1+(Math.random()-0.43)*0.009);
+    sp*=(1+(Math.random()-0.46)*0.008);
+    data.push(Math.round(v));
+    bench.push(Math.round(sp));
+  }
+  data[data.length-1]=21840;
+  if(betChartObj) betChartObj.destroy();
+  betChartObj=new Chart(document.getElementById('betChart'),{
+    type:'line',
+    data:{labels,datasets:[
+      {data,borderColor:'#2ecf8a',backgroundColor:'rgba(46,207,138,0.07)',fill:true,tension:0.4,borderWidth:2,pointRadius:0,pointHoverRadius:4},
+      {data:bench,borderColor:'rgba(79,142,247,0.4)',fill:false,tension:0.3,borderWidth:1.5,borderDash:[4,4],pointRadius:0},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#16202e',borderColor:'rgba(80,160,120,0.3)',borderWidth:1,titleColor:'#7a9080',bodyColor:'#e6ede8',callbacks:{label:c=>c.datasetIndex===0?`BET: ${c.raw.toLocaleString()} pct`:c.datasetIndex===1?`S&P500 (RON): ${c.raw.toLocaleString()}`:''}}},scales:{x:{grid:{color:'rgba(80,160,120,0.06)'},ticks:{color:'#7a9080',font:{size:10},maxTicksLimit:8}},y:{grid:{color:'rgba(80,160,120,0.06)'},ticks:{color:'#7a9080',font:{size:10},callback:v=>Math.round(v/1000)+'K pct'}}}}
+  });
+}
+
+function buildFullBET(){
+  const tb=document.getElementById('fullBETBody');tb.innerHTML='';
+  BET.forEach((b,i)=>{
+    const sc=SECTOR_COLORS[b.sector]||'#888';
+    const pr=b.price<10?b.price.toFixed(3):b.price<100?b.price.toFixed(2):b.price.toFixed(1);
+    tb.innerHTML+=`<tr>
+      <td style="color:var(--muted);font-size:11px;">${i+1}</td>
+      <td class="tkr">${b.tk}</td>
+      <td style="font-size:12px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.name}</td>
+      <td><span class="sctr" style="background:${sc}22;color:${sc};">${b.sector}</span></td>
+      <td class="tr pm">${pr}</td>
+      <td class="tr pm ${b.chg>=0?'pos':'neg'}">${b.chg>=0?'+':''}${b.chg.toFixed(2)}%</td>
+      <td class="tr pm pos">${b.divYield.toFixed(1)}%</td>
+      <td class="tr pm">${b.pe}x</td>
+      <td class="tr pm">${b.cap.toFixed(1)}</td>
+      <td class="tr">
+        <div style="font-family:var(--mono);font-size:11px;">${b.weight}%</div>
+        <div class="wbar-bg" style="margin-left:auto;width:80px;"><div class="wbar-fill" style="width:${(b.weight/20)*100}%;"></div></div>
+      </td>
+    </tr>`;
+  });
+}
+
+function buildYTDChart(){
+  const sorted=[...BET].sort((a,b)=>b.ytd-a.ytd);
+  if(ytdChartObj) ytdChartObj.destroy();
+  ytdChartObj=new Chart(document.getElementById('ytdChart'),{
+    type:'bar',
+    data:{labels:sorted.map(b=>b.tk),datasets:[{data:sorted.map(b=>b.ytd),backgroundColor:sorted.map(b=>b.ytd>=0?'rgba(46,207,138,0.7)':'rgba(240,90,110,0.7)'),borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#16202e',borderColor:'rgba(80,160,120,0.3)',borderWidth:1,bodyColor:'#e6ede8',callbacks:{label:c=>`${c.label}: ${c.raw>=0?'+':''}${c.raw}%`}}},scales:{x:{grid:{display:false},ticks:{color:'#7a9080',font:{size:9}}},y:{grid:{color:'rgba(80,160,120,0.06)'},ticks:{color:'#7a9080',font:{size:10},callback:v=>v+'%'}}}}
+  });
+}
+
+function buildSectorBreakdown(){
+  const sm={};
+  BET.forEach(b=>{if(!sm[b.sector])sm[b.sector]={pct:0,n:0,yield:0};sm[b.sector].pct+=b.weight;sm[b.sector].n++;sm[b.sector].yield+=b.divYield;});
+  const c=document.getElementById('sectorBreakdown');c.innerHTML='';
+  Object.entries(sm).sort((a,b)=>b[1].pct-a[1].pct).forEach(([name,d])=>{
+    const col=SECTOR_COLORS[name]||'#888';
+    c.innerHTML+=`<div class="sec-row">
+      <div class="sec-name">${name}</div>
+      <div class="sec-bar-bg"><div class="sec-bar" style="width:${d.pct}%;background:${col};">${d.pct.toFixed(1)}%</div></div>
+    </div>`;
+  });
+}
+
+function updInd(){
+  const tk=document.getElementById('indSel')?.value||'TLV';
+  document.getElementById('indTkr').textContent=tk;
+  const b=BET.find(x=>x.tk===tk)||BET[0];
+  const p=document.getElementById('indPanel');
+  const items=[
+    {n:'RSI (14)',v:b.rsi,max:100,c:b.rsi>70?'var(--red)':b.rsi<35?'var(--accent)':'var(--blue)',l:b.rsi.toFixed(0)},
+    {n:'Yield Div.',v:Math.min(100,(b.divYield/15)*100),max:100,c:'var(--accent)',l:b.divYield+'%'},
+    {n:'YTD Perf.',v:Math.min(100,Math.max(0,(b.ytd+20)/55*100)),max:100,c:b.ytd>=0?'var(--accent)':'var(--red)',l:(b.ytd>=0?'+':'')+b.ytd+'%'},
+    {n:'Pondere BET',v:(b.weight/20)*100,max:100,c:'var(--purple)',l:b.weight+'%'},
+  ];
+  p.innerHTML=items.map(i=>`<div class="ind-row"><div class="ind-name">${i.n}</div><div class="ind-bg"><div class="ind-fill" style="width:${i.v}%;background:${i.c};"></div></div><div class="ind-val" style="color:${i.c};">${i.l}</div></div>`).join('');
+  p.innerHTML+=`<div style="margin-top:10px;padding:10px;background:var(--bg3);border-radius:8px;font-size:12px;">
+    <div style="color:var(--muted);font-size:10px;margin-bottom:6px;">DATE FUNDAMENTALE</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <div><span style="color:var(--muted);">P/E:</span> <span style="font-family:var(--mono);">${b.pe}x</span></div>
+      <div><span style="color:var(--muted);">Cap:</span> <span style="font-family:var(--mono);">${b.cap} mld RON</span></div>
+      <div><span style="color:var(--muted);">Sector:</span> <span>${b.sector}</span></div>
+      <div><span style="color:var(--muted);">Var. zi:</span> <span class="${b.chg>=0?'pos':'neg'}" style="font-family:var(--mono);">${b.chg>=0?'+':''}${b.chg.toFixed(2)}%</span></div>
+    </div>
+  </div>`;
+}
+
+function drawGauge(val){
+  const c=document.getElementById('gaugeC');if(!c)return;
+  const ctx=c.getContext('2d');const cx=95,cy=95,r=72;
+  ctx.clearRect(0,0,190,105);
+  const cols=['#f05a6e','#f0a940','#f5d030','#90d050','#2ecf8a'];
+  for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(cx,cy,r,Math.PI+i*Math.PI/5,Math.PI+(i+1)*Math.PI/5);ctx.arc(cx,cy,r-13,Math.PI+(i+1)*Math.PI/5,Math.PI+i*Math.PI/5,true);ctx.closePath();ctx.fillStyle=cols[i];ctx.globalAlpha=0.75;ctx.fill();}
+  ctx.globalAlpha=1;
+  const ang=Math.PI+(val/100)*Math.PI;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+(r-6)*Math.cos(ang),cy+(r-6)*Math.sin(ang));ctx.strokeStyle='#e6ede8';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fillStyle='#e6ede8';ctx.fill();
+  const idx=Math.min(4,Math.floor(val/20));
+  const lbls=['Frică Extremă','Frică','Neutru','Optimism','Optimism Extrem'];
+  const fv=document.getElementById('fgV');
+  fv.textContent=val+' — '+lbls[idx];fv.style.color=cols[idx];
+  document.getElementById('sentDet').innerHTML=`
+    <div class="ind-row"><div class="ind-name" style="width:120px;">Uptrend stocuri</div><div class="ind-bg"><div class="ind-fill" style="width:72%;background:var(--accent);"></div></div><div class="ind-val" style="color:var(--accent);">72%</div></div>
+    <div class="ind-row"><div class="ind-name" style="width:120px;">Vol. tranzacțion.</div><div class="ind-bg"><div class="ind-fill" style="width:65%;background:var(--blue);"></div></div><div class="ind-val" style="color:var(--blue);">↑ Ridicat</div></div>
+    <div class="ind-row"><div class="ind-name" style="width:120px;">Dividend season</div><div class="ind-bg"><div class="ind-fill" style="width:85%;background:var(--gold);"></div></div><div class="ind-val" style="color:var(--gold);">APR-IUN</div></div>
+  `;
+}
+
+function buildDivCalendar(){
+  const c=document.getElementById('divCalendar');c.innerHTML='';
+  DIV_CALENDAR.forEach(d=>{
+    c.innerHTML+=`<div class="div-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <div><span class="tkr">${d.tk}</span> <span style="font-size:11px;color:var(--muted);">${d.name}</span></div>
+        <span class="badge bg">${d.yield}% yield</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11px;">
+        <div><div style="color:var(--muted);font-size:10px;">Dividend/acțiune</div><div class="div-yield" style="font-size:16px;">${d.divRON.toFixed(2)} RON</div></div>
+        <div><div style="color:var(--muted);font-size:10px;">Ex-dividend</div><div style="font-family:var(--mono);font-size:13px;margin-top:2px;">${d.exDate}</div></div>
+        <div><div style="color:var(--muted);font-size:10px;">Plată</div><div style="font-family:var(--mono);font-size:13px;margin-top:2px;">${d.payDate}</div></div>
+      </div>
+    </div>`;
+  });
+}
+
+function buildTopYields(){
+  const sorted=[...BET].filter(b=>b.divYield>0).sort((a,b)=>b.divYield-a.divYield).slice(0,8);
+  const c=document.getElementById('topYields');c.innerHTML='';
+  sorted.forEach(b=>{
+    c.innerHTML+=`<div class="ind-row">
+      <div style="font-family:var(--mono);font-weight:700;font-size:12px;color:var(--accent);width:50px;flex-shrink:0;">${b.tk}</div>
+      <div class="ind-bg"><div class="ind-fill" style="width:${(b.divYield/15)*100}%;background:var(--accent);"></div></div>
+      <div class="ind-val pos">${b.divYield}%</div>
+    </div>`;
+  });
+}
+
+function buildDivMetrics(){
+  const avgYield=(BET.reduce((s,b)=>s+b.divYield,0)/BET.length).toFixed(1);
+  document.getElementById('divMetrics').innerHTML=`
+    <div class="mcard"><div class="mlabel">Yield Mediu BET</div><div class="mval pos">${avgYield}%</div><div class="msub">vs EU avg ~3.2%</div></div>
+    <div class="mcard"><div class="mlabel">Companii cu dividende</div><div class="mval" style="color:var(--teal);">18/20</div><div class="msub">90% plătesc dividende</div></div>
+    <div class="mcard"><div class="mlabel">Max Yield BET</div><div class="mval pos">12.1%</div><div class="msub">TGN — Transgaz</div></div>
+    <div class="mcard"><div class="mlabel">Sezon dividende</div><div class="mval neu">APR–IUN</div><div class="msub">Cea mai activă perioadă</div></div>
+    <div class="mcard"><div class="mlabel">RON vs EUR</div><div class="mval" style="color:var(--purple);">4.97</div><div class="msub">Curs BNR estimat</div></div>
+  `;
+}
+
+function updDiv(){
+  const inv=+document.getElementById('divInv').value;
+  const yld=+document.getElementById('divYld').value/100;
+  const yrs=+document.getElementById('divYrs').value;
+  document.getElementById('divInvV').textContent=inv.toLocaleString('ro');
+  document.getElementById('divYldV').textContent=document.getElementById('divYld').value+'%';
+  document.getElementById('divYrsV').textContent=yrs+' ani';
+  const annualDiv=inv*yld;
+  let total=inv;
+  const labels=[],dataTotal=[],dataDiv=[];
+  for(let y=0;y<=yrs;y++){
+    labels.push('An '+y);
+    dataTotal.push(Math.round(total));
+    dataDiv.push(Math.round(total*yld));
+    total*=(1+yld);
+  }
+  document.getElementById('divResults').innerHTML=`
+    <div class="mcard"><div class="mlabel">Dividend Anual Inițial</div><div class="mval pos" style="font-size:16px;">${Math.round(annualDiv).toLocaleString()} RON</div></div>
+    <div class="mcard"><div class="mlabel">Lunar (medie)</div><div class="mval pos" style="font-size:16px;">${Math.round(annualDiv/12).toLocaleString()} RON</div></div>
+    <div class="mcard"><div class="mlabel">Valoare An ${yrs}</div><div class="mval pos" style="font-size:16px;">${Math.round(total).toLocaleString()} RON</div></div>
+    <div class="mcard"><div class="mlabel">Multiplicator</div><div class="mval" style="color:var(--purple);font-size:16px;">${(total/inv).toFixed(2)}x</div></div>
+  `;
+  if(divChartObj) divChartObj.destroy();
+  divChartObj=new Chart(document.getElementById('divChart'),{
+    type:'bar',
+    data:{labels,datasets:[
+      {label:'Valoare portof.',data:dataTotal,backgroundColor:'rgba(46,207,138,0.6)',borderRadius:3,order:2},
+      {label:'Dividend anual',data:dataDiv,type:'line',borderColor:'#f0c040',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:0.4,order:1},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#16202e',borderColor:'rgba(80,160,120,0.3)',borderWidth:1,bodyColor:'#e6ede8',callbacks:{label:c=>`${c.dataset.label}: ${c.raw.toLocaleString()} RON`}}},scales:{x:{grid:{display:false},ticks:{color:'#7a9080',font:{size:10},maxTicksLimit:8}},y:{grid:{color:'rgba(80,160,120,0.06)'},ticks:{color:'#7a9080',font:{size:10},callback:v=>Math.round(v/1000)+'K'}}}}
+  });
+}
+
+function buildDCAGrid(){
+  const picks=BET.filter(b=>['TLV','H2O','SNP','SNG','BRD','SNN','TGN','DIGI'].includes(b.tk));
+  const monthly=[500,400,400,300,300,300,250,250];
+  const g=document.getElementById('dcaGrid');g.innerHTML='';
+  picks.forEach((b,i)=>{
+    const mo=monthly[i]||200;
+    const pl=((b.chg/100*b.price+b.price*0.15)/b.price*100);
+    g.innerHTML+=`<div class="dca-card">
+      <div style="font-family:var(--mono);font-weight:700;font-size:14px;">${b.tk}</div>
+      <div style="font-size:10px;color:var(--muted);margin:2px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.name}</div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span style="color:var(--muted);">Lunar</span><span style="font-family:var(--mono);color:var(--accent);">${mo} RON</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span style="color:var(--muted);">Preț</span><span style="font-family:var(--mono);">${b.price<10?b.price.toFixed(3):b.price.toFixed(2)} RON</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;"><span style="color:var(--muted);">Div. yield</span><span class="pos" style="font-family:var(--mono);">${b.divYield}%</span></div>
+    </div>`;
+  });
+}
+
+function updDCA(){
+  const amt=+document.getElementById('dcaA').value;
+  const yrs=+document.getElementById('dcaY').value;
+  const ret=+document.getElementById('dcaR').value/100/12;
+  const n=yrs*12;
+  document.getElementById('dcaAV').textContent=amt.toLocaleString('ro')+' RON';
+  document.getElementById('dcaYV').textContent=yrs+' ani';
+  document.getElementById('dcaRV').textContent=document.getElementById('dcaR').value+'%';
+  const fv=amt*((Math.pow(1+ret,n)-1)/ret)*(1+ret);
+  const inv=amt*n;
+  document.getElementById('dca1').textContent=Math.round(inv).toLocaleString('ro')+' RON';
+  document.getElementById('dca2').textContent=Math.round(fv).toLocaleString('ro')+' RON';
+  document.getElementById('dca3').textContent=Math.round(fv-inv).toLocaleString('ro')+' RON';
+  document.getElementById('dca4').textContent=(fv/inv).toFixed(2)+'x';
+  const labels=[],dataFv=[],dataInv=[];
+  for(let y=0;y<=yrs;y++){
+    labels.push('An '+y);const nn=y*12;
+    dataFv.push(nn===0?0:Math.round(amt*((Math.pow(1+ret,nn)-1)/ret)*(1+ret)));
+    dataInv.push(Math.round(amt*nn));
+  }
+  if(dcaChartObj) dcaChartObj.destroy();
+  dcaChartObj=new Chart(document.getElementById('dcaChart'),{
+    type:'line',
+    data:{labels,datasets:[
+      {data:dataFv,borderColor:'#2ecf8a',backgroundColor:'rgba(46,207,138,0.08)',fill:true,tension:0.4,pointRadius:0,borderWidth:2},
+      {data:dataInv,borderColor:'rgba(79,142,247,0.5)',fill:false,tension:0,pointRadius:0,borderWidth:1.5,borderDash:[4,4]},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#16202e',borderColor:'rgba(80,160,120,0.3)',borderWidth:1,bodyColor:'#e6ede8',callbacks:{label:c=>`${c.datasetIndex===0?'Valoare BET':'Investit'}: ${c.raw.toLocaleString()} RON`}}},scales:{x:{grid:{color:'rgba(80,160,120,0.06)'},ticks:{color:'#7a9080',font:{size:10},maxTicksLimit:8}},y:{grid:{color:'rgba(80,160,120,0.06)'},ticks:{color:'#7a9080',font:{size:10},callback:v=>Math.round(v/1000)+'K RON'}}}}
+  });
+}
+
+function buildRiskMetrics(){
+  document.getElementById('riskM').innerHTML=`
+    <div class="mcard"><div class="mlabel">Beta BET vs STOXX</div><div class="mval" style="color:var(--blue);">1.12</div><div class="msub">Ușor peste piața EU</div></div>
+    <div class="mcard"><div class="mlabel">VaR 95% (1 zi)</div><div class="mval neg">-1.8%</div><div class="msub">Pierdere max zilnică</div></div>
+    <div class="mcard"><div class="mlabel">Volatilitate anuală</div><div class="mval neu">18.4%</div><div class="msub">Moderată pentru EM</div></div>
+    <div class="mcard"><div class="mlabel">Sharpe Ratio BET</div><div class="mval pos">1.94</div><div class="msub">Excelent</div></div>
+    <div class="mcard"><div class="mlabel">Max Drawdown</div><div class="mval neg">-24%</div><div class="msub">2022 (recuperat)</div></div>
+  `;
+}
+
+function buildRiskSectors(){
+  const sm={};
+  BET.forEach(b=>{sm[b.sector]=(sm[b.sector]||0)+b.weight;});
+  const c=document.getElementById('riskSectors');c.innerHTML='';
+  Object.entries(sm).sort((a,b)=>b[1]-a[1]).forEach(([name,pct])=>{
+    const col=SECTOR_COLORS[name]||'#888';
+    c.innerHTML+=`<div class="sec-row"><div class="sec-name">${name}</div><div class="sec-bar-bg"><div class="sec-bar" style="width:${pct.toFixed(1)}%;background:${col};">${pct.toFixed(1)}%</div></div></div>`;
+  });
+}
+
+function buildReturnGrid(){
+  const c=document.getElementById('returnGrid');c.innerHTML='';
+  MONTHLY_RETURNS.forEach(m=>{
+    const bg=m.r>=0?`rgba(46,207,138,${Math.min(1,Math.abs(m.r)/8+0.15)})`:`rgba(240,90,110,${Math.min(1,Math.abs(m.r)/8+0.15)})`;
+    const tc=m.r>=0?'#0d3d24':'#3d0e14';
+    c.innerHTML+=`<div class="return-cell" style="background:${bg};">
+      <div class="return-month" style="color:${tc};opacity:0.8;">${m.m}</div>
+      <div class="return-val" style="color:${tc};">${m.r>=0?'+':''}${m.r}%</div>
+    </div>`;
+  });
+}
+
+function bm(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+
+function updMC(){
+  const h=+document.getElementById('mcH').value;
+  const vol=+document.getElementById('mcV').value/100;
+  const ret=+document.getElementById('mcR').value/100;
+  document.getElementById('mcHV').textContent=h+'L';
+  document.getElementById('mcVV').textContent=document.getElementById('mcV').value+'%';
+  document.getElementById('mcRV').textContent=document.getElementById('mcR').value+'%';
+  const init=100000;const N=500;const finals=[];
+  for(let s=0;s<N;s++){let v=init;for(let t=0;t<h;t++) v*=Math.exp((ret/12-vol*vol/2)+vol/Math.sqrt(12)*bm());finals.push(v);}
+  finals.sort((a,b)=>a-b);
+  const p=[finals[Math.floor(N*0.1)],finals[Math.floor(N*0.25)],finals[Math.floor(N*0.5)],finals[Math.floor(N*0.9)]];
+  const lbls=['P10','P25','P50','P90'];const cols=['#f05a6e','#f0a940','#e6ede8','#2ecf8a'];
+  document.getElementById('mcRes').innerHTML=p.map((v,i)=>`<div class="mcard" style="padding:10px;"><div class="mlabel">${lbls[i]}</div><div style="font-size:14px;font-weight:700;font-family:var(--mono);color:${cols[i]};">${Math.round(v).toLocaleString()} RON</div><div style="font-size:10px;color:var(--muted);">${((v/init-1)*100).toFixed(1)}%</div></div>`).join('');
+  const paths=[];for(let s=0;s<25;s++){let v=init;const path=[v];for(let t=0;t<h;t++){v*=Math.exp((ret/12-vol*vol/2)+vol/Math.sqrt(12)*bm());path.push(Math.round(v));}paths.push(path);}
+  const labs=Array.from({length:h+1},(_,i)=>i===0?'Azi':i===h?h+'L':'');
+  if(mcChartObj) mcChartObj.destroy();
+  mcChartObj=new Chart(document.getElementById('mcChart'),{
+    type:'line',
+    data:{labels:labs,datasets:[...paths.map(p=>({data:p,borderColor:'rgba(46,207,138,0.1)',borderWidth:1,fill:false,tension:0.3,pointRadius:0})),{data:paths.reduce((a,p)=>a.map((v,i)=>v+p[i]),new Array(h+1).fill(0)).map(v=>Math.round(v/paths.length)),borderColor:'#2ecf8a',borderWidth:2.5,fill:false,tension:0.3,pointRadius:0}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{grid:{color:'rgba(80,160,120,0.06)'},ticks:{color:'#7a9080',font:{size:10},maxTicksLimit:5}},y:{grid:{color:'rgba(80,160,120,0.06)'},ticks:{color:'#7a9080',font:{size:10},callback:v=>Math.round(v/1000)+'K'}}}}
+  });
+}
+
+function buildRebalance(){
+  const p=document.getElementById('rebalPanel');p.innerHTML='<div style="font-size:11px;color:var(--muted);margin-bottom:10px;">Devieri față de țintele de pondere</div>';
+  const targets={TLV:20,H2O:18,SNP:15,SNG:11,BRD:8,SNN:6,FP:4,TGN:4};
+  BET.slice(0,8).forEach(b=>{
+    const tgt=targets[b.tk]||b.weight;
+    const diff=+(b.weight-tgt).toFixed(1);
+    const col=diff>0?'var(--red)':'var(--accent)';
+    const act=diff>0?'VINDE':'CUMPĂRĂ';
+    const actBg=diff>0?'rgba(240,90,110,0.12)':'rgba(46,207,138,0.12)';
+    p.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+      <div style="font-family:var(--mono);font-weight:700;font-size:11px;color:var(--accent);width:45px;flex-shrink:0;">${b.tk}</div>
+      <div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:2px;"><span>Actual: ${b.weight}%</span><span>Țintă: ${tgt}%</span></div>
+      <div style="width:100%;height:5px;background:var(--bg3);border-radius:3px;"><div style="width:${(b.weight/20)*100}%;height:5px;border-radius:3px;background:${col};"></div></div></div>
+      <div style="font-family:var(--mono);font-size:10px;color:${col};width:35px;text-align:right;">${diff>0?'+':''}${diff}%</div>
+      <span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;background:${actBg};color:${col};">${act}</span>
+    </div>`;
+  });
+}
+
+// ===== CLOCK BVB =====
+function clockBVB(){
+  const now=new Date();
+  const h=now.getHours(),m=now.getMinutes();
+  const isOpen=(h>9||h===9&&m>=45)&&(h<17||h===17&&m<=55);
+  document.getElementById('liveT').textContent=now.toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'})+' — BVB '+(isOpen?'DESCHIS':'ÎNCHIS');
+}
+setInterval(clockBVB,1000);clockBVB();
+
+// ===== INIT =====
+buildAll();
+</script>
